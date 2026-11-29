@@ -23,20 +23,6 @@ Encoding runs in a Web Worker. If the page blocks workers, it falls back to the 
 ## Run locally
 Double-click `index.html`. It works from `file://` and offline.
 
-## Put it on GitHub Pages (for your phone)
-1. Create a new repo, e.g. `gif-forge`, and upload every file in this folder to the repo root.
-2. Go to repo **Settings → Pages → Build and deployment**, set Source to **Deploy from a branch**, choose branch `main` and folder `/ (root)`, then Save.
-3. After about a minute it's live at `https://<your-username>.github.io/gif-forge/`.
-4. On your phone, open that URL and use **Add to Home Screen**. It then opens like an app and works offline, because `sw.js` caches it.
-
-Or from the terminal:
-```bash
-cd gifforge
-git init && git add . && git commit -m "GIF Forge"
-gh repo create gif-forge --public --source=. --push
-gh api -X POST repos/{owner}/gif-forge/pages -f "source[branch]=main" -f "source[path]=/"
-```
-
 ## Notes
 - Speed is mostly limited by how fast the browser can seek the video. Phone recordings, which have a keyframe about every second, are quick. Videos with a long keyframe interval are slower.
 - AVI, WMV and FLV can't be decoded by browsers. Re-export those as MP4 first.
